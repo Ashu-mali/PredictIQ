@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>PredictIQ | Maintenance Intelligence</title><link rel="stylesheet" href="/static/styles.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#overview" aria-label="PredictIQ overview"><span class="brandmark">P<span>↗</span></span><span>Predict<span class="mint">IQ</span><small>Maintenance intelligence</small></span></a>
+  <div class="workspace-label">WORKSPACE</div>
+  <nav aria-label="Main navigation">
+    <a href="#overview" data-page="overview" class="nav active"><span aria-hidden="true">▦</span> Overview</a>
+    <a href="#inspect" data-page="inspect" class="nav"><span aria-hidden="true">◉</span> Risk prediction</a>
+    <a href="#batch" data-page="batch" class="nav"><span aria-hidden="true">▤</span> Batch analysis</a>
+    <a href="#experiments" data-page="experiments" class="nav"><span aria-hidden="true">◒</span> Model evaluation</a>
+    <a href="#dataset" data-page="dataset" class="nav"><span aria-hidden="true">▧</span> Dataset &amp; EDA</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="status"><span class="dot" id="server-dot"></span><span id="server-status">Connecting</span></div><a href="/docs" target="_blank" rel="noopener">API documentation ↗</a><small>AI/ML portfolio project<br>Local inference • no API key</small></div>
+</aside>
+<main>
+<header class="topbar"><div>PredictIQ <span class="crumb">/</span> <span id="current-page">Overview</span></div><span class="pill model-pill"><span class="dot"></span><span id="header-model">Loading model</span></span></header>
+<div id="global-error" class="error hidden" role="alert"></div>
+<div id="loading" class="loading">Loading evaluation data and model…</div>
+<div id="app-view" class="hidden">
+<section id="page-overview" class="page">
+  <div class="page-heading"><div><div class="eyebrow">MODEL WORKSPACE</div><h1>Maintenance overview</h1><p>Evaluate machine-failure risk from operational sensor readings.</p></div><a href="#inspect" class="btn primary">New prediction <span>→</span></a></div>
+  <div class="notice"><span class="notice-icon">ⓘ</span><span><strong>Experimental model.</strong> Trained on the published synthetic UCI AI4I dataset; not a safety-certified or future-failure forecasting system.</span></div>
+  <div class="kpis" id="metrics-kpis"></div>
+  <div class="grid two">
+    <article class="panel metrics-panel"><div class="panel-head"><div><h2>Selected model</h2><p>Chosen by training-only cross-validation</p></div><span class="tag" id="selected-tag">–</span></div>
+      <div class="model-summary"><div class="score-big"><span id="selected-ap">–</span><small>Held-out average precision</small></div><div id="model-bars"></div></div>
+      <div class="rule"></div><div class="subrow"><span>Decision threshold</span><strong id="selected-threshold">–</strong></div><div class="subrow"><span>Holdout failure rate</span><strong id="holdout-prevalence">–</strong></div><a class="text-link" href="#experiments">Explore all model results →</a>
+    </article>
+    <article class="panel"><div class="panel-head"><div><h2>Confusion matrix</h2><p>Fixed threshold · held-out test records</p></div><span class="tag soft">TEST SET</span></div><div id="confusion"></div><p class="small muted" id="confusion-summary"></p></article>
+  </div>
+  <div class="grid two bottom">
+    <article class="panel"><div class="panel-head"><div><h2>Failure detection performance</h2><p>Precision–recall on the chronological holdout</p></div></div><img class="plot" src="/reports/precision_recall.png" alt="Precision-recall curves comparing four models"></article>
+    <article class="panel"><div class="panel-head"><div><h2>Top contributing features</h2><p>Mean absolute SHAP values · selected model</p></div></div><div id="global-shap" class="barlist"></div></article>
+  </div>
+</section>
+<section id="page-inspect" class="page hidden">
+  <div class="page-heading"><div><div class="eyebrow">SENSOR INFERENCE</div><h1>Machine risk prediction</h1><p>Enter operating conditions to obtain a model score and contributing features.</p></div></div>
+  <div class="grid prediction-grid">
+    <article class="panel"><div class="panel-head"><div><h2>Sensor input</h2><p>Use the same units as the training dataset</p></div></div>
+      <div class="preset-row"><span>Load test example</span><div id="example-buttons"></div></div>
+      <form id="sensor-form"><div class="form-grid">
+        <label>Product quality<select name="type"><option value="L">L — Low</option><option value="M" selected>M — Medium</option><option value="H">H — High</option></select></label>
+        <label>Air temperature <span>K</span><input name="air_temperature" type="number" step="0.1" min="200" max="450" required value="300"></label>
+        <label>Process temperature <span>K</span><input name="process_temperature" type="number" step="0.1" min="200" max="500" required value="310"></label>
+        <label>Rotational speed <span>rpm</span><input name="rotational_speed" type="number" step="1" min="1" max="10000" required value="1500"></label>
+        <label>Torque <span>N·m</span><input name="torque" type="number" step=".1" min="0" max="500" required value="40"></label>
+        <label>Tool wear <span>min</span><input name="tool_wear" type="number" step="1" min="0" max="2000" required value="85"></label>
+      </div><div class="input-ranges" id="input-ranges"></div><div id="predict-error" class="error hidden" role="alert"></div><button class="btn primary full" type="submit" id="predict-submit">Analyze machine →</button></form>
+    </article>
+    <article class="panel result-panel" aria-live="polite"><div class="panel-head"><div><h2>Prediction result</h2><p>Model score, alert decision and local explanation</p></div></div><div id="prediction-result" class="empty"><div class="empty-symbol">◎</div><h3>No prediction yet</h3><p>Enter measurements or load a held-out example to start.</p></div></article>
+  </div><div class="notice"><span class="notice-icon">ⓘ</span>Scores are not calibrated probabilities. SHAP explains model behavior, not the physical root cause. Never use this standalone demo to shut down or operate equipment.</div>
+  <article class="panel history"><div class="panel-head"><div><h2>Session predictions</h2><p>Recent analyses in this browser tab</p></div><button id="clear-history" class="btn outline">Clear</button></div><div id="history-list" class="muted small">No predictions yet.</div></article>
+</section>
+<section id="page-batch" class="page hidden">
+  <div class="page-heading"><div><div class="eyebrow">BATCH INFERENCE</div><h1>Analyze sensor batches</h1><p>Run up to 200 readings through the same deployed model.</p></div><a href="/api/v1/template.csv" class="btn outline">Download CSV template ↓</a></div>
+  <article class="panel"><div class="panel-head"><div><h2>Upload CSV</h2><p>Required columns: type, air_temperature, process_temperature, rotational_speed, torque, tool_wear</p></div></div>
+    <form id="batch-form"><label class="upload"><span>↑</span><strong>Choose a sensor CSV</strong><small>Maximum 200 data rows • 100 KB</small><input id="csv-file" type="file" accept=".csv,text/csv" required></label><div id="file-name" class="muted small"></div><div id="batch-error" class="error hidden" role="alert"></div><button type="submit" class="btn primary" id="batch-submit">Run batch analysis →</button></form></article>
+  <article class="panel hidden" id="batch-results"><div class="panel-head"><div><h2>Batch results</h2><p id="batch-summary"></p></div><button id="download-batch" class="btn outline">Export results ↓</button></div><div class="table-scroll"><table><thead><tr><th>Row</th><th>Type</th><th>Air K</th><th>Torque N·m</th><th>Tool wear min</th><th>Score</th><th>Decision</th><th>Range warning</th></tr></thead><tbody id="batch-rows"></tbody></table></div></article>
+</section>
+<section id="page-experiments" class="page hidden">
+  <div class="page-heading"><div><div class="eyebrow">EXPERIMENT TRACKING</div><h1>Model evaluation</h1><p>Compare actual experiments, including the no-skill baseline.</p></div><a class="btn outline" href="/reports/metrics.json" target="_blank" rel="noopener">Metrics JSON ↗</a></div>
+  <div class="notice">Selection uses mean average precision from four expanding training folds. Validation selects the threshold maximizing F2; the final 20% is reserved for holdout evaluation.</div>
+  <article class="panel"><div class="panel-head"><div><h2>Model leaderboard</h2><p>Ranked by training cross-validation AP, not by test results</p></div></div><div class="table-scroll"><table><thead><tr><th>Model</th><th>CV AP</th><th>Test AP</th><th>ROC-AUC</th><th>Precision</th><th>Recall</th><th>F1</th><th>F2</th><th>Threshold</th></tr></thead><tbody id="model-table"></tbody></table></div></article>
+  <div class="grid two"><article class="panel"><h2>Precision–recall</h2><img src="/reports/precision_recall.png" class="plot" alt="Precision recall curves"></article><article class="panel"><h2>ROC curves</h2><img src="/reports/roc.png" class="plot" alt="ROC curves"></article></div>
+  <article class="panel"><div class="panel-head"><div><h2>Hyperparameter trials</h2><p>Expanding-window fold results from the training split</p></div></div><div id="trials"></div></article>
+</section>
+<section id="page-dataset" class="page hidden">
+  <div class="page-heading"><div><div class="eyebrow">EXPLORATORY DATA ANALYSIS</div><h1>Dataset &amp; methodology</h1><p>Source data, split design, feature engineering and limitations.</p></div><a href="https://doi.org/10.24432/C5HS5C" class="btn outline" target="_blank" rel="noopener">UCI dataset ↗</a></div>
+  <div class="kpis" id="dataset-kpis"></div>
+  <div class="grid two"><article class="panel"><h2>Class imbalance</h2><img src="/reports/class_balance.png" class="plot" alt="Balance of normal and failure records"></article><article class="panel"><h2>Chronological partition</h2><p class="muted small">By ascending UDI, a sequence proxy, not actual timestamps.</p><div id="split-bars"></div><p class="small muted">Preprocessing and weighting are fitted only on training folds. Failure-indicator columns and IDs are excluded.</p></article></div>
+  <article class="panel"><h2>Sensor distributions</h2><img src="/reports/sensor_distributions.png" class="plot big-plot" alt="Sensor histograms for healthy and failure rows"></article>
+  <div class="grid two"><article class="panel"><h2>Features used</h2><div id="feature-list"></div><h3>Engineered features</h3><ul class="plain"><li>Process temperature − air temperature</li><li>Torque × rotational speed × 2π / 60</li><li>Tool wear × torque</li></ul></article><article class="panel"><h2>Important limitations</h2><ul class="plain"><li>AI4I is synthetic and does not demonstrate production factory performance.</li><li>The target is current failure state; no future time horizon or asset-specific remaining useful life is available.</li><li>Failure modes are rare and may vary across chronological partitions.</li><li>Scores are uncalibrated and cannot be interpreted as certified failure probabilities.</li><li>Sensor ranges are checked against training extrema as an extrapolation warning, not formal drift detection.</li></ul><p class="small muted">Dataset: AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, 2020 · CC BY 4.0 · DOI 10.24432/C5HS5C.</p></article></div>
+</section></div>
+<footer>PredictIQ · Experimental ML portfolio application <span>Powered by trained machine learning models, not an LLM.</span></footer>
+</main>
+</div>
+<script src="/static/app.js" defer></script>
+</body></html>

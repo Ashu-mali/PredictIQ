@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-23T13:56:38.849641+00:00",
+  "dataset": {
+    "name": "UCI AI4I 2020 Predictive Maintenance Dataset",
+    "doi": "10.24432/C5HS5C",
+    "url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+    "license": "CC BY 4.0",
+    "synthetic": true,
+    "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+    "rows": 10000,
+    "failures": 339,
+    "prevalence": 0.0339,
+    "missing_values": 0,
+    "types": {
+      "L": 6000,
+      "M": 2997,
+      "H": 1003
+    }
+  },
+  "splits": {
+    "train": {
+      "rows": 6000,
+      "failures": 255,
+      "prevalence": 0.0425,
+      "first_udi": 1,
+      "last_udi": 6000
+    },
+    "validation": {
+      "rows": 2000,
+      "failures": 45,
+      "prevalence": 0.0225,
+      "first_udi": 6001,
+      "last_udi": 8000
+    },
+    "test": {
+      "rows": 2000,
+      "failures": 39,
+      "prevalence": 0.0195,
+      "first_udi": 8001,
+      "last_udi": 10000
+    }
+  },
+  "raw_features": [
+    "type",
+    "air_temperature",
+    "process_temperature",
+    "rotational_speed",
+    "torque",
+    "tool_wear"
+  ],
+  "excluded": [
+    "UDI",
+    "Product ID",
+    "Machine failure",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "engineered_features": [
+    "temperature_gap",
+    "shaft_power_w",
+    "wear_torque"
+  ],
+  "seed": 42,
+  "selection": "Highest mean average precision across four expanding chronological training folds; F2 threshold selected on validation only; holdout evaluated after fitting.",
+  "selected_model": "XGBoost",
+  "models": [
+    {
+      "name": "Dummy baseline",
+      "cv_average_precision": 0.04625,
+      "cv_std": 0.03834465412544492,
+      "best_params": {},
+      "trials": [
+        {
+          "params": {},
+          "fold_ap": [
+            0.023333333333333334,
+            0.020833333333333332,
+            0.1125,
+            0.028333333333333332
+          ],
+          "mean_cv_ap": 0.04625,
+          "std_cv_ap": 0.03834465412544492
+        }
+      ],
+      "validation": {
+        "accuracy": 0.9775,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "balanced_accuracy": 0.5,
+        "average_precision": 0.0225,
+        "roc_auc": 0.5,
+        "brier": 0.022393750000000004,
+        "threshold": 0.5,
+        "tn": 1955,
+        "fp": 0,
+        "fn": 45,
+        "tp": 0,
+        "support": 2000,
+        "alert_rate": 0.0
+      },
+      "test": {
+        "accuracy": 0.9805,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "balanced_accuracy": 0.5,
+        "average_precision": 0.0195,
+        "roc_auc": 0.5,
+        "brier": 0.019648750000000003,
+        "threshold": 0.5,
+        "tn": 1961,
+        "fp": 0,
+        "fn": 39,
+        "tp": 0,
+        "support": 2000,
+        "alert_rate": 0.0
+      },
+      "mlflow_run_id": "c4d1bf57517f42a999594455498fc29c"
+    },
+    {
+      "name": "Logistic Regression",
+      "cv_average_precision": 0.4414500626836562,
+      "cv_std": 0.062764166603942,
+      "best_params": {
+        "model__C": 0.1
+      },
+      "trials": [
+        {
+          "params": {
+            "model__C": 0.1
+          },
+          "fold_ap": [
+            0.46502064756438316,
+            0.3686798693982541,
+            0.40011054552935366,
+            0.531989188242634
+          ],
+          "mean_cv_ap": 0.4414500626836562,
+          "std_cv_ap": 0.062764166603942
+        },
+        {
+          "params": {
+            "model__C": 1.0
+          },
+          "fold_ap": [
+            0.48314176902590755,
+            0.35456733181847416,
+            0.4261481707976409,
+            0.4723499117114682
+          ],
+          "mean_cv_ap": 0.4340517958383727,
+          "std_cv_ap": 0.05063797600688876
+        },
+        {
+          "params": {
+            "model__C": 10.0
+          },
+          "fold_ap": [
+            0.467997313406219,
+            0.3230190505468339,
+            0.41875198425951865,
+            0.45543309470302307
+          ],
+          "mean_cv_ap": 0.41630036072889864,
+          "std_cv_ap": 0.056814080718667705
+        }
+      ],
+      "validation": {
+        "accuracy": 0.956,
+        "precision": 0.2871287128712871,
+        "recall": 0.6444444444444445,
+        "f1": 0.3972602739726027,
+        "f2": 0.5160142348754448,
+        "balanced_accuracy": 0.8038078999715829,
+        "average_precision": 0.33531738165770963,
+        "roc_auc": 0.9020858198351803,
+        "brier": 0.07051408143276408,
+        "threshold": 0.6537021290945816,
+        "tn": 1883,
+        "fp": 72,
+        "fn": 16,
+        "tp": 29,
+        "support": 2000,
+        "alert_rate": 0.0505
+      },
+      "test": {
+        "accuracy": 0.977,
+        "precision": 0.4,
+        "recall": 0.358974358974359,
+        "f1": 0.3783783783783784,
+        "f2": 0.36649214659685864,
+        "balanced_accuracy": 0.6741327684723911,
+        "average_precision": 0.39528871331090143,
+        "roc_auc": 0.8945331398161588,
+        "brier": 0.03383167262733656,
+        "threshold": 0.6537021290945816,
+        "tn": 1940,
+        "fp": 21,
+        "fn": 25,
+        "tp": 14,
+        "support": 2000,
+        "alert_rate": 0.0175
+      },
+      "mlflow_run_id": "e34dc4e14a364c419fe318219b40eab4"
+    },
+    {
+      "name": "Random Forest",
+      "cv_average_precision": 0.6778435594834004,
+      "cv_std": 0.15177228037558035,
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 2
+      },
+      "trials": [
+        {
+          "params": {
+            "model__max_depth": 5,
+            "model__min_samples_leaf": 2
+          },
+          "fold_ap": [
+            0.6530346454920671,
+            0.8190909691833308,
+            0.41568562521323216,
+            0.7400370484760469
+          ],
+          "mean_cv_ap": 0.6569620720911692,
+          "std_cv_ap": 0.1511762047011715
+        },
+        {
+          "params": {
+            "model__max_depth": 5,
+            "model__min_samples_leaf": 6
+          },
+          "fold_ap": [
+            0.5633614716252104,
+            0.7789949708280147,
+            0.4041736426596738,
+            0.725585686476908
+          ],
+          "mean_cv_ap": 0.6180289428974518,
+          "std_cv_ap": 0.14680015079373315
+        },
+        {
+          "params": {
+            "model__max_depth": 12,
+            "model__min_samples_leaf": 2
+          },
+          "fold_ap": [
+            0.6740284459635267,
+            0.817562301909467,
+            0.42857750725680943,
+            0.7842432667628038
+          ],
+          "mean_cv_ap": 0.6761028804731517,
+          "std_cv_ap": 0.15246165478932439
+        },
+        {
+          "params": {
+            "model__max_depth": 12,
+            "model__min_samples_leaf": 6
+          },
+          "fold_ap": [
+            0.5488672480653929,
+            0.7985232970121187,
+            0.3980936568529746,
+            0.7601686706247287
+          ],
+          "mean_cv_ap": 0.6264132181388037,
+          "std_cv_ap": 0.16252353664921354
+        },
+        {
+          "params": {
+            "model__max_depth": null,
+            "model__min_samples_leaf": 2
+          },
+          "fold_ap": [
+            0.6740284459635267,
+            0.8163397246213293,
+            0.4317936821002868,
+            0.7892123852484585
+          ],
+          "mean_cv_ap": 0.6778435594834004,
+          "std_cv_ap": 0.15177228037558035
+        },
+        {
+          "params": {
+            "model__max_depth": null,
+            "model__min_samples_leaf": 6
+          },
+          "fold_ap": [
+            0.5488672480653929,
+            0.7985232970121187,
+            0.3983464294062373,
+            0.7633977544075002
+          ],
+          "mean_cv_ap": 0.6272836822228123,
+          "std_cv_ap": 0.1631038390052896
+        }
+      ],
+      "validation": {
+        "accuracy": 0.994,
+        "precision": 0.9714285714285714,
+        "recall": 0.7555555555555555,
+        "f1": 0.85,
+        "f2": 0.7906976744186046,
+        "balanced_accuracy": 0.8775220233020744,
+        "average_precision": 0.8380220135620817,
+        "roc_auc": 0.9686842853083262,
+        "brier": 0.0077545228176449784,
+        "threshold": 0.43517086473785865,
+        "tn": 1954,
+        "fp": 1,
+        "fn": 11,
+        "tp": 34,
+        "support": 2000,
+        "alert_rate": 0.0175
+      },
+      "test": {
+        "accuracy": 0.9915,
+        "precision": 0.8235294117647058,
+        "recall": 0.717948717948718,
+        "f1": 0.7671232876712328,
+        "f2": 0.7368421052631579,
+        "balanced_accuracy": 0.857444527255848,
+        "average_precision": 0.7665318877560492,
+        "roc_auc": 0.9502739314060069,
+        "brier": 0.008037783248285375,
+        "threshold": 0.43517086473785865,
+        "tn": 1955,
+        "fp": 6,
+        "fn": 11,
+        "tp": 28,
+        "support": 2000,
+        "alert_rate": 0.017
+      },
+      "mlflow_run_id": "7eda4917ee8e43abac1b680457606520"
+    },
+    {
+      "name": "XGBoost",
+      "cv_average_precision": 0.7004852563373603,
+      "cv_std": 0.1815988540861851,
+      "best_params": {
+        "model__max_depth": 3,
+        "model__min_child_weight": 1
+      },
+      "trials": [
+        {
+          "params": {
+            "model__max_depth": 3,
+            "model__min_child_weight": 1
+          },
+          "fold_ap": [
+            0.7618539242492719,
+            0.8078708496997994,
+            0.3898606994060382,
+            0.8423555519943314
+          ],
+          "mean_cv_ap": 0.7004852563373603,
+          "std_cv_ap": 0.1815988540861851
+        },
+        {
+          "params": {
+            "model__max_depth": 3,
+            "model__min_child_weight": 5
+          },
+          "fold_ap": [
+            0.6922930548848941,
+            0.7557210884920634,
+            0.3703699185531898,
+            0.8303102093573734
+          ],
+          "mean_cv_ap": 0.6621735678218802,
+          "std_cv_ap": 0.1754121019754889
+        },
+        {
+          "params": {
+            "model__max_depth": 5,
+            "model__min_child_weight": 1
+          },
+          "fold_ap": [
+            0.721487599194114,
+            0.8143995094793038,
+            0.3534970932445562,
+            0.8409664961041552
+          ],
+          "mean_cv_ap": 0.6825876745055324,
+          "std_cv_ap": 0.19511024177729985
+        },
+        {
+          "params": {
+            "model__max_depth": 5,
+            "model__min_child_weight": 5
+          },
+          "fold_ap": [
+            0.6958865966916044,
+            0.7995799893724647,
+            0.42647742343368156,
+            0.8439644303090628
+          ],
+          "mean_cv_ap": 0.6914771099517033,
+          "std_cv_ap": 0.16215956095524153
+        }
+      ],
+      "validation": {
+        "accuracy": 0.9725,
+        "precision": 0.4431818181818182,
+        "recall": 0.8666666666666667,
+        "f1": 0.5864661654135338,
+        "f2": 0.7276119402985075,
+        "balanced_accuracy": 0.9208013640238704,
+        "average_precision": 0.7825854928780916,
+        "roc_auc": 0.9693378800795681,
+        "brier": 0.022318283509714206,
+        "threshold": 0.46309468150138855,
+        "tn": 1906,
+        "fp": 49,
+        "fn": 6,
+        "tp": 39,
+        "support": 2000,
+        "alert_rate": 0.044
+      },
+      "test": {
+        "accuracy": 0.98,
+        "precision": 0.49122807017543857,
+        "recall": 0.717948717948718,
+        "f1": 0.5833333333333334,
+        "f2": 0.6572769953051644,
+        "balanced_accuracy": 0.8515801723348893,
+        "average_precision": 0.7759363446999057,
+        "roc_auc": 0.9545496149269734,
+        "brier": 0.014955830520433889,
+        "threshold": 0.46309468150138855,
+        "tn": 1932,
+        "fp": 29,
+        "fn": 11,
+        "tp": 28,
+        "support": 2000,
+        "alert_rate": 0.0285
+      },
+      "mlflow_run_id": "5bbfba7ab0c54c8697bdbd012f64610d"
+    }
+  ],
+  "global_shap": [
+    {
+      "feature": "rotational_speed",
+      "mean_abs_shap": 1.2193623781204224
+    },
+    {
+      "feature": "temperature_gap",
+      "mean_abs_shap": 0.9389174580574036
+    },
+    {
+      "feature": "tool_wear",
+      "mean_abs_shap": 0.8985194563865662
+    },
+    {
+      "feature": "shaft_power_w",
+      "mean_abs_shap": 0.6352809071540833
+    },
+    {
+      "feature": "wear_torque",
+      "mean_abs_shap": 0.4463322162628174
+    },
+    {
+      "feature": "torque",
+      "mean_abs_shap": 0.3178633451461792
+    },
+    {
+      "feature": "process_temperature",
+      "mean_abs_shap": 0.31219732761383057
+    },
+    {
+      "feature": "type_L",
+      "mean_abs_shap": 0.13890701532363892
+    },
+    {
+      "feature": "air_temperature",
+      "mean_abs_shap": 0.07245659083127975
+    },
+    {
+      "feature": "type_M",
+      "mean_abs_shap": 0.02211662568151951
+    },
+    {
+      "feature": "type_H",
+      "mean_abs_shap": 0.00023940284154377878
+    }
+  ],
+  "shap_output": "raw margin (log-odds)",
+  "shap_method": "XGBoost native exact tree-path-dependent TreeSHAP",
+  "examples": [
+    {
+      "label": "Observed normal record",
+      "sensors": {
+        "type": "M",
+        "air_temperature": 300.8,
+        "process_temperature": 312.0,
+        "rotational_speed": 1443,
+        "torque": 53.3,
+        "tool_wear": 151
+      },
+      "observed_failure": 0
+    },
+    {
+      "label": "Observed failure record",
+      "sensors": {
+        "type": "L",
+        "air_temperature": 300.7,
+        "process_temperature": 311.9,
+        "rotational_speed": 1399,
+        "torque": 50.2,
+        "tool_wear": 222
+      },
+      "observed_failure": 1
+    }
+  ],
+  "ranges": {
+    "air_temperature": {
+      "min": 295.3,
+      "max": 304.5,
+      "q05": 296.8,
+      "q95": 303.7
+    },
+    "process_temperature": {
+      "min": 305.7,
+      "max": 313.8,
+      "q05": 307.5,
+      "q95": 312.8
+    },
+    "rotational_speed": {
+      "min": 1168.0,
+      "max": 2886.0,
+      "q05": 1331.0,
+      "q95": 1877.0
+    },
+    "torque": {
+      "min": 3.8,
+      "max": 76.2,
+      "q05": 23.3,
+      "q95": 55.8
+    },
+    "tool_wear": {
+      "min": 0.0,
+      "max": 253.0,
+      "q05": 10.0,
+      "q95": 208.0
+    }
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.1.3",
+    "shap": "0.49.1",
+    "joblib": "1.5.2",
+    "mlflow": "3.4.0"
+  },
+  "elapsed_seconds": 15.84,
+  "model_sha256": "38d114f74c66e55b4044849a69639b335df4d4e9c589ed4d2e21a8465a362baf"
+}

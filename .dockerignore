@@ -1,0 +1,10 @@
+.venv
+.git
+__pycache__
+**/__pycache__
+.pytest_cache
+artifacts/mlruns
+artifacts/reports/holdout_scores.csv
+data/ai4i2020.csv
+tests
+docs

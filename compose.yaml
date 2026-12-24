@@ -1,0 +1,6 @@
+services:
+  predictiq:
+    build: .
+    ports:
+      - "127.0.0.1:8012:8012"
+    restart: unless-stopped
